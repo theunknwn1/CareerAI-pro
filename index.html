@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI Pro - Powered by ChatGPT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2E7D56;
+            --accent-orange: #FF8C42;
+            --neutral-gray: #6B7280;
+            --light-gray: #F9FAFB;
+            --dark-text: #1F2937;
+            --white: #FFFFFF;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 5px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --gradient-primary: linear-gradient(135deg, var(--primary-green) 0%, #1e5e3f 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-orange) 0%, #e67e22 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(107, 114, 128, 0.95);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 70px;
+            z-index: 999;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-item a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-item a:hover, .nav-item a.active {
+            background-color: var(--accent-orange);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1471&q=80') no-repeat center center;
+            background-size: cover;
+            padding: 6rem 0;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--gradient-accent);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Content */
+        main {
+            padding: 4rem 0;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--neutral-gray);
+            max-width: 800px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-accent);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .card-header h3 {
+            font-size: 1.6rem;
+            color: var(--primary-green);
+        }
+
+        .card-header i {
+            font-size: 1.8rem;
+            color: var(--accent-orange);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(46, 125, 86, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 1rem 2rem;
+            background: var(--gradient-accent);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-orange);
+            color: var(--accent-orange);
+        }
+
+        .btn-outline:hover {
+            background: var(--gradient-accent);
+            color: var(--white);
+        }
+
+        /* Grid System */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+
+        .col {
+            flex: 1;
+            padding: 0 15px;
+            min-width: 300px;
+        }
+
+        .col-2 {
+            flex: 0 0 50%;
+            padding: 0 15px;
+        }
+
+        /* Response Areas */
+        .response-area {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--primary-green);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            display: none;
+            position: relative;
+        }
+
+        .response-area.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .response-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .response-header h4 {
+            color: var(--primary-green);
+            font-size: 1.4rem;
+        }
+
+        .response-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .response-content pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            background: rgba(46, 125, 86, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-green);
+        }
+
+        /* Resource Hub */
+        .domain-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .domain-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--light-gray);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .domain-btn.active {
+            background: var(--gradient-primary);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-category {
+            margin-bottom: 2.5rem;
+        }
+
+        .resource-category h4 {
+            color: var(--primary-green);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--light-gray);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resource-list {
+            list-style: none;
+        }
+
+        .resource-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .resource-item:hover {
+            background-color: rgba(46, 125, 86, 0.05);
+            transform: translateX(5px);
+        }
+
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+
+        .resource-icon {
+            color: var(--accent-orange);
+            font-size: 1.5rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        /* Progress Tracker */
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--neutral-gray);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background-color: #e5e7eb;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 6px;
+            transition: width 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(-45deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.2) 75%, transparent 75%, transparent);
+            z-index: 1;
+            background-size: 20px 20px;
+            animation: move 2s linear infinite;
+            overflow: hidden;
+        }
+
+        @keyframes move {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 20px; }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-green);
+        }
+
+        .feature-card p {
+            color: var(--neutral-gray);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-text);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent-orange);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-orange);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+        }
+
+        .toast {
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+        }
+
+        .toast-success {
+            background-color: var(--success);
+        }
+
+        .toast-error {
+            background-color: var(--error);
+        }
+
+        .toast-warning {
+            background-color: var(--warning);
+        }
+
+        @keyframes toastIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes toastOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--accent-orange);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-list {
+                gap: 0.5rem;
+            }
+            
+            .col-2 {
+                flex: 0 0 100%;
+            }
+            
+            .progress-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Demo content animations */
+        .demo-content {
+            padding: 2rem;
+            background: rgba(46, 125, 86, 0.05);
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            border-left: 4px solid var(--accent-orange);
+        }
+
+        .demo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .demo-title {
+            font-size: 1.2rem;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .demo-badge {
+            background: var(--gradient-accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .demo-text {
+            line-height: 1.6;
+        }
+
+        .demo-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .demo-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .demo-list li:last-child {
+            border-bottom: none;
+        }
+
+        .demo-list i {
+            color: var(--accent-orange);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>CareerAI Pro</h1>
+                <span>Powered by ChatGPT</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="#chatbot" class="active" onclick="showSection('chatbot')"><i class="fas fa-robot"></i> AI ChatBot</a></li>
+                <li class="nav-item"><a href="#communication" onclick="showSection('communication')"><i class="fas fa-comments"></i> Communication</a></li>
+                <li class="nav-item"><a href="#resources" onclick="showSection('resources')"><i class="fas fa-book-open"></i> Resource Hub</a></li>
+                <li class="nav-item"><a href="#career" onclick="showSection('career')"><i class="fas fa-user-graduate"></i> Career Assessment</a></li>
+                <li class="nav-item"><a href="#aptitude" onclick="showSection('aptitude')"><i class="fas fa-puzzle-piece"></i> Aptitude Test</a></li>
+                <li class="nav-item"><a href="#progress" onclick="showSection('progress')"><i class="fas fa-chart-line"></i> Progress Tracker</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Your AI-Powered Career Guidance Platform</h2>
+            <p>CareerAI Pro helps students and professionals make informed career decisions with personalized guidance, skill development, and AI-powered insights.</p>
+            <a href="#features" class="btn-hero">Explore Features <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Powerful Features</h2>
+                <p>CareerAI Pro offers six comprehensive modules to guide your career journey</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI ChatBot</h3>
+                    <p>Get instant answers to your career and education questions with our intelligent chatbot</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Communication Coach</h3>
+                    <p>Improve your communication skills with personalized feedback and practice exercises</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Resource Hub</h3>
+                    <p>Access curated learning materials across various domains and career paths</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Career Assessment</h3>
+                    <p>Discover your ideal career path based on your personality, interests, and skills</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Aptitude Tests</h3>
+                    <p>Practice and improve your problem-solving skills with AI-generated questions</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor your learning journey and get personalized insights from AI</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- AI ChatBot Section -->
+            <section id="chatbot" class="section active">
+                <div class="section-header">
+                    <h2>AI ChatBot for Immediate Doubt Clearance</h2>
+                    <p>Get instant help with your studies in multiple languages with step-by-step explanations</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-robot"></i>
+                        <h3>Ask Your Question</h3>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="chat-language"><i class="fas fa-language"></i> Language</label>
+                                <select id="chat-language" class="form-control">
+                                    <option value="English">English</option>
+                                    <option value="Hindi">Hindi</option>
+                                    <option value="Tamil">Tamil</option>
+                                    <option value="Telugu">Telugu</option>
+                                    <option value="Bengali">Bengali</option>
+                                    <option value="Marathi">Marathi</option>
+                                    <option value="Gujarati">Gujarati</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="chat-subject"><i class="fas fa-book"></i> Subject</label>
+                                <select id="chat-subject" class="form-control">
+                                    <option value="Mathematics">Mathematics</option>
+                                    <option value="Science">Science</option>
+                                    <option value="Programming">Programming</option>
+                                    <option value="General Studies">General Studies</option>
+                                    <option value="Business">Business</option>
+                                    <option value="Engineering">Engineering</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="chat-message"><i class="fas fa-question-circle"></i> Your Question</label>
+                        <textarea id="chat-message" class="form-control" placeholder="Type your question here..." rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="btn btn-block">
+                            <i class="fas fa-paper-plane"></i> Submit Question
+                        </button>
+                    </div>
+                    
+                    <div class="demo-content">
+                        <div class="demo-header">
+                            <div class="demo-title">
+                                <i class="fas fa-robot"></i> Sample AI Response
+                                <span class="demo-badge">Demo</span>
+                            </div>
+                        </div>
+                        <div class="demo-text">
+                            <p>Based on your question about "career options in computer science", here are some detailed insights:</p>
+                            <ul class="demo-list">
+                                <li><i class="fas fa-code"></i> <strong>Software Development:</strong> High demand with competitive salaries. Requires strong programming skills.</li>
+                                <li><i class="fas fa-database"></i> <strong>Data Science:</strong> Growing field with applications across industries. Requires statistics and programming knowledge.</li>
+                                <li><i class="fas fa-shield-alt"></i> <strong>Cybersecurity:</strong> Critical field with excellent job security. Requires knowledge of networks and security protocols.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Communication Section -->
+            <section id="communication" class="section">
+                <div class="section-header">
+                    <h2>Communication & English Public Speaking</h2>
+                    <p>Improve your communication skills with AI-powered feedback and analysis</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-comments"></i>
+                        <h3>Communication Analysis</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="com-type"><i class="fas fa-chart-line"></i> Analysis Type</label>
+                        <select id="com-type" class="form-control">
+                            <option value="grammar">Grammar & Writing</option>
+                            <option value="speech">Public Speaking</option>
+                            <option value="interview">Interview Preparation</option>
+                            <option value="pronunciation">Pronunciation</option>
+                            <option value="presentation">Presentation Skills</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="com-content"><i class="fas fa-edit"></i> Your Text or Speech Transcript</label>
+                        <textarea id="com-content" class="form-control" placeholder="Paste your text or speech transcript here..." rows="5">Hello, I am here today to talk about the importance of communication skills in the workplace. Good communication is essential for success in any career. It helps us to express our ideas clearly, work effectively in teams, and build strong relationships with colleagues and clients.</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="btn btn-block">
+                            <i class="fas fa-chart-line"></i> Analyze Communication
+                        </button>
+                    </div>
+                    
+                    <div class="demo-content">
+                        <div class="demo-header">
+                            <div class="demo-title">
+                                <i class="fas fa-chart-bar"></i> Communication Analysis
+                                <span class="demo-badge">Demo</span>
+                            </div>
+                        </div>
+                        <div class="demo-text">
+                            <p>Based on your speech sample, here's our analysis:</p>
+                            <ul class="demo-list">
+                                <li><i class="fas fa-check-circle"></i> <strong>Clarity:</strong> Your speech is clear and well-structured</li>
+                                <li><i class="fas fa-bullhorn"></i> <strong>Pace:</strong> Good pacing with appropriate pauses</li>
+                                <li><i class="fas fa-language"></i> <strong>Vocabulary:</strong> Appropriate for professional settings</li>
+                                <li><i class="fas fa-lightbulb"></i> <strong>Suggestion:</strong> Try to vary your sentence length for better engagement</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resource Hub Section -->
+            <section id="resources" class="section">
+                <div class="section-header">
+                    <h2>Comprehensive Learning Resource Hub</h2>
+                    <p>Access curated learning materials across various domains and career paths</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-book-open"></i>
+                        <h3>Explore Resources by Domain</h3>
+                    </div>
+                    
+                    <div class="domain-selector">
+                        <button class="domain-btn active" data-domain="software">Software Development</button>
+                        <button class="domain-btn" data-domain="data">Data Science & AI</button>
+                        <button class="domain-btn" data-domain="government">Government Services</button>
+                        <button class="domain-btn" data-domain="medical">Medical & Healthcare</button>
+                        <button class="domain-btn" data-domain="engineering">Engineering</button>
+                        <button class="domain-btn" data-domain="business">Business & Finance</button>
+                        <button class="domain-btn" data-domain="creative">Creative Arts</button>
+                    </div>
+                    
+                    <div class="resource-content">
+                        <div class="resource-category">
+                            <h4>
+                                <i class="fas fa-video"></i>
+                                Primary Resources (YouTube)
+                            </h4>
+                            <ul class="resource-list">
+                                <li class="resource-item">
+                                    <span class="resource-icon">📺</span>
+                                    <span>Python Programming - Complete Course by FreeCodeCamp</span>
+                                </li>
+                                <li class="resource-item">
+                                    <span class="resource-icon">📺</span>
+                                    <span>Web Development Fundamentals by Traversy Media</span>
+                                </li>
+                                <li class="resource-item">
+                                    <span class="resource-icon">📺</span>
+                                    <span>Data Structures & Algorithms by CS Dojo</span>
+                                </li>
+                                <li class="resource-item">
+                                    <span class="resource-icon">📺</span>
+                                    <span>ReactJS Crash Course by Academind</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="resource-category">
+                            <h4>
+                                <i class="fas fa-globe"></i>
+                                Secondary Resources (Websites)
+                            </h4>
+                            <ul class="resource-list">
+                                <li class="resource-item">
+                                    <span class="resource-icon">🌐</span>
+                                    <span>Mozilla Developer Network (MDN) Web Docs</span>
+                                </li>
+                                <li class="resource-item">
+                                    <span class="resource-icon">🌐</span>
+                                    <span>W3Schools Interactive Tutorials</span>
+                                </li>
+                                <li class="resource-item">
+                                    <span class="resource-icon">🌐</span>
+                                    <span>FreeCodeCamp Curriculum</span>
+                                </li>
+                                <li class="resource-item">
+                                    <span class="resource-icon">🌐</span>
+                                    <span>Stack Overflow Developer Community</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="resource-category">
+                            <h4>
+                                <i class="fas fa-certificate"></i>
+                                Certifications
+                            </h4>
+                            <ul class="resource-list">
+                                <li class="resource-item">
+                                    <span class="resource-icon">📜</span>
+                                    <span>Google IT Support Professional Certificate</span>
+                                </li>
+                                <li class="resource-item">
+                                    <span class="resource-icon">📜</span>
+                                    <span>Microsoft Technology Associate (MTA)</span>
+                                </li>
+                                <li class="resource-item">
+                                    <span class="resource-icon">📜</span>
+                                    <span>AWS Cloud Practitioner Certification</span>
+                                </li>
+                                <li class="resource-item">
+                                    <span class="resource-icon">📜</span>
+                                    <span>Oracle Java Certifications</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Career Assessment Section -->
+            <section id="career" class="section">
+                <div class="section-header">
+                    <h2>AI-Powered Career Assessment</h2>
+                    <p>Discover your ideal career path based on your personality, interests, and skills</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>Career Assessment Questionnaire</h3>
+                    </div>
+                    
+                    <form id="career-form">
+                        <div class="form-group">
+                            <label>1. I prefer working in teams rather than alone:</label>
+                            <select class="form-control" name="q1">
+                                <option value="1">Strongly Disagree</option>
+                                <option value="2">Disagree</option>
+                                <option value="3">Neutral</option>
+                                <option value="4">Agree</option>
+                                <option value="5">Strongly Agree</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>2. I enjoy solving complex problems:</label>
+                            <select class="form-control" name="q2">
+                                <option value="1">Strongly Disagree</option>
+                                <option value="2">Disagree</option>
+                                <option value="3">Neutral</option>
+                                <option value="4">Agree</option>
+                                <option value="5" selected>Strongly Agree</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>3. I consider myself a creative person:</label>
+                            <select class="form-control" name="q3">
+                                <option value="1">Strongly Disagree</option>
+                                <option value="2">Disagree</option>
+                                <option value="3">Neutral</option>
+                                <option value="4" selected>Agree</option>
+                                <option value="5">Strongly Agree</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>4. I enjoy helping others solve their problems:</label>
+                            <select class="form-control" name="q4">
+                                <option value="1">Strongly Disagree</option>
+                                <option value="2">Disagree</option>
+                                <option value="3">Neutral</option>
+                                <option value="4">Agree</option>
+                                <option value="5" selected>Strongly Agree</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>5. I prefer structured tasks over open-ended ones:</label>
+                            <select class="form-control" name="q5">
+                                <option value="1">Strongly Disagree</option>
+                                <option value="2" selected>Disagree</option>
+                                <option value="3">Neutral</option>
+                                <option value="4">Agree</option>
+                                <option value="5">Strongly Agree</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interests"><i class="fas fa-heart"></i> List your main interests (comma separated):</label>
+                            <input type="text" id="interests" class="form-control" value="technology, problem solving, creative design, helping others" placeholder="e.g., technology, art, sports, science">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="skills"><i class="fas fa-cogs"></i> Rate your skills (e.g., Programming:5, Communication:4):</label>
+                            <textarea id="skills" class="form-control" placeholder="Skill:Rating pairs separated by commas">Programming:4, Problem Solving:5, Communication:3, Design:4, Teamwork:5</textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="values"><i class="fas fa-star"></i> What values are important to you in a career?</label>
+                            <textarea id="values" class="form-control" placeholder="e.g., work-life balance, high salary, helping others">Creative freedom, helping others, continuous learning, good work-life balance</textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="button" class="btn btn-block">
+                                <i class="fas fa-chart-pie"></i> Submit Assessment
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="demo-content">
+                        <div class="demo-header">
+                            <div class="demo-title">
+                                <i class="fas fa-chart-pie"></i> Career Match Results
+                                <span class="demo-badge">Demo</span>
+                            </div>
+                        </div>
+                        <div class="demo-text">
+                            <p>Based on your assessment, here are your top career matches:</p>
+                            <ul class="demo-list">
+                                <li><i class="fas fa-laptop-code"></i> <strong>Software Developer:</strong> 92% match - Your problem-solving skills and interest in technology make this an excellent fit.</li>
+                                <li><i class="fas fa-pencil-ruler"></i> <strong>UX Designer:</strong> 88% match - Your creativity and desire to help others align well with this field.</li>
+                                <li><i class="fas fa-chart-line"></i> <strong>Data Analyst:</strong> 85% match - Your analytical mindset and attention to detail are valuable in this career.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aptitude Test Section -->
+            <section id="aptitude" class="section">
+                <div class="section-header">
+                    <h2>Aptitude & Logical Reasoning</h2>
+                    <p>Practice and improve your problem-solving skills with AI-generated questions</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <h3>Generate Practice Questions</h3>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="apt-difficulty"><i class="fas fa-signal"></i> Difficulty Level</label>
+                                <select id="apt-difficulty" class="form-control">
+                                    <option value="easy">Easy</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="hard">Hard</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="apt-category"><i class="fas fa-tag"></i> Question Category</label>
+                                <select id="apt-category" class="form-control">
+                                    <option value="quantitative">Quantitative Aptitude</option>
+                                    <option value="logical">Logical Reasoning</option>
+                                    <option value="verbal">Verbal Ability</option>
+                                    <option value="abstract">Abstract Reasoning</option>
+                                    <option value="critical" selected>Critical Thinking</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="btn btn-block">
+                            <i class="fas fa-brain"></i> Generate Question
+                        </button>
+                    </div>
+                    
+                    <div class="demo-content">
+                        <div class="demo-header">
+                            <div class="demo-title">
+                                <i class="fas fa-question-circle"></i> Sample Question
+                                <span class="demo-badge">Demo</span>
+                            </div>
+                        </div>
+                        <div class="demo-text">
+                            <p><strong>Question:</strong> If a train travels at 60 km/h, how far will it travel in 45 minutes?</p>
+                            <p><strong>Options:</strong></p>
+                            <ul class="demo-list">
+                                <li><i class="fas fa-circle"></i> A) 45 km</li>
+                                <li><i class="fas fa-circle"></i> B) 50 km</li>
+                                <li><i class="fas fa-circle"></i> C) 55 km</li>
+                                <li><i class="fas fa-circle"></i> D) 60 km</li>
+                            </ul>
+                            <div class="demo-header" style="margin-top: 1.5rem;">
+                                <div class="demo-title">
+                                    <i class="fas fa-lightbulb"></i> Solution
+                                </div>
+                            </div>
+                            <p>45 minutes is 0.75 hours. Distance = Speed × Time = 60 km/h × 0.75 h = 45 km.</p>
+                            <p><strong>Answer: A) 45 km</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Tracker Section -->
+            <section id="progress" class="section">
+                <div class="section-header">
+                    <h2>Progress Tracker</h2>
+                    <p>Monitor your learning journey and get personalized insights from AI</p>
+                </div>
+
+                <div class="progress-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="streak-value">12</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="hours-value">36</div>
+                        <div class="stat-label">Hours Learned</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="goals-value">30%</div>
+                        <div class="stat-label">Goals Completed</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="skills-value">4</div>
+                        <div class="stat-label">Skills Improved</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Skill Progress</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mathematics</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                        <div class="text-right">65%</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Programming</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                        <div class="text-right">80%</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Communication</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%"></div>
+                        </div>
+                        <div class="text-right">45%</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Logical Reasoning</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%"></div>
+                        </div>
+                        <div class="text-right">70%</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-robot"></i>
+                        <h3>AI Insights</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="btn btn-block">
+                            <i class="fas fa-lightbulb"></i> Generate AI Insights
+                        </button>
+                    </div>
+                    
+                    <div class="demo-content">
+                        <div class="demo-header">
+                            <div class="demo-title">
+                                <i class="fas fa-robot"></i> Personalized Insights
+                                <span class="demo-badge">Demo</span>
+                            </div>
+                        </div>
+                        <div class="demo-text">
+                            <p>Based on your learning progress, here are your personalized insights:</p>
+                            <ul class="demo-list">
+                                <li><i class="fas fa-trophy"></i> <strong>Strengths:</strong> You're making excellent progress in Programming and Logical Reasoning</li>
+                                <li><i class="fas fa-bullseye"></i> <strong>Areas for Improvement:</strong> Focus more on Communication skills</li>
+                                <li><i class="fas fa-book"></i> <strong>Recommendation:</strong> Try our Communication module with daily practice exercises</li>
+                                <li><i class="fas fa-calendar"></i> <strong>Next Goal:</strong> Complete 5 communication exercises this week</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CareerAI Pro</h3>
+                    <p>Your AI-powered career guidance platform helping students and professionals make informed career decisions.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-robot"></i> AI ChatBot</a></li>
+                        <li><a href="#"><i class="fas fa-comments"></i> Communication Coach</a></li>
+                        <li><a href="#"><i class="fas fa-book-open"></i> Resource Hub</a></li>
+                        <li><a href="#"><i class="fas fa-user-graduate"></i> Career Assessment</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-graduation-cap"></i> Learning Paths</a></li>
+                        <li><a href="#"><i class="fas fa-file-alt"></i> Blog & Articles</a></li>
+                        <li><a href="#"><i class="fas fa-calendar-alt"></i> Webinars</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> support@careeraipro.com</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +1 (555) 123-4567</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> New York, NY</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 CareerAI Pro. All rights reserved. | Powered by ChatGPT</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Current active section
+        let activeSection = 'chatbot';
+        
+        // Show specific section
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item a').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Set active nav item
+            document.querySelector(`.nav-item a[href="#${sectionId}"]`).classList.add('active');
+            
+            // Update active section
+            activeSection = sectionId;
+            
+            // Scroll to top of the section
+            window.scrollTo({
+                top: document.getElementById(sectionId).offsetTop - 140,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Set up domain buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const domainButtons = document.querySelectorAll('.domain-btn');
+            domainButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    domainButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                });
+            });
+            
+            // Initialize progress data
+            document.getElementById('streak-value').textContent = '12';
+            document.getElementById('hours-value').textContent = '36';
+            document.getElementById('goals-value').textContent = '30%';
+            document.getElementById('skills-value').textContent = '4';
+            
+            // Add animation to stats
+            animateValue('streak-value', 0, 12, 1500);
+            animateValue('hours-value', 0, 36, 1500);
+            animateValue('goals-value', 0, 30, 1500);
+            animateValue('skills-value', 0, 4, 1500);
+        });
+        
+        // Animate value counters
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                let value = Math.floor(progress * (end - start) + start);
+                if (id === 'goals-value') {
+                    obj.innerHTML = value + '%';
+                } else {
+                    obj.innerHTML = value;
+                }
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        
+        // Demo toast notification
+        function showDemoToast() {
+            const toast = document.createElement('div');
+            toast.className = 'toast toast-success';
+            toast.innerHTML = '<i class="fas fa-info-circle"></i> This is a demo version. Buttons are for display purposes.';
+            document.querySelector('.toast-container').appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+        
+        // Set up button click events to show demo toasts
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('click', showDemoToast);
+            });
+        });
+    </script>
+</body>
+</html>
